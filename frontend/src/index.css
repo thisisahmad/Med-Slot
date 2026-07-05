@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased scroll-smooth;
+  }
+
+  body {
+    @apply bg-void text-neutral-100 antialiased;
+    background-image: radial-gradient(ellipse 120% 80% at 50% -20%, rgba(45, 212, 191, 0.06), transparent 50%);
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] shadow-glass;
+  }
+
+  .glass-card {
+    @apply glass rounded-glass transition-all duration-300;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:bg-white/[0.06] hover:border-accent/20 hover:shadow-glass-hover;
+  }
+
+  .glass-nav {
+    @apply bg-void/70 backdrop-blur-2xl border-b border-white/[0.06];
+  }
+
+  .text-gradient {
+    @apply bg-gradient-text bg-clip-text text-transparent;
+  }
+
+  .text-gradient-accent {
+    @apply bg-gradient-accent bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2
+           bg-accent text-void font-semibold px-7 py-3 rounded-button
+           shadow-glow-accent transition-all duration-200
+           hover:bg-accent-bright hover:scale-[1.02] active:scale-[0.98]
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-white/[0.06] text-neutral-100 border border-white/[0.12]
+           px-7 py-3 rounded-button font-medium
+           hover:bg-white/[0.1] hover:border-accent/30 transition-all duration-200
+           active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-neutral-300 px-5 py-2.5 rounded-button font-medium
+           hover:text-accent hover:bg-white/[0.05] transition-all duration-200;
+  }
+
+  .card {
+    @apply glass-card rounded-card;
+  }
+
+  .input-field {
+    @apply w-full bg-white/[0.04] border border-white/[0.1] rounded-input
+           px-4 py-3 text-neutral-100 placeholder:text-neutral-500
+           outline-none transition-all duration-200
+           focus:border-accent/50 focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgba(45,212,191,0.12)];
+  }
+
+  .label-field {
+    @apply text-body-sm text-neutral-400 font-medium mb-1.5 block;
+  }
+
+  .section-label {
+    @apply text-micro uppercase tracking-[0.2em] text-accent font-semibold mb-3;
+  }
+
+  .section-title {
+    @apply font-display text-h2 md:text-display text-neutral-50;
+  }
+
+  .section-desc {
+    @apply text-body-sm text-neutral-400 mt-3 max-w-lg;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-white/[0.06] rounded-lg;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  .pill {
+    @apply inline-flex items-center px-3 py-1 rounded-pill text-small font-medium;
+  }
+
+  .page-wrap {
+    @apply py-section-sm md:py-section;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/20;
+}
